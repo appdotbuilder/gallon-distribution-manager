@@ -1,9 +1,17 @@
 
+import { db } from '../db';
+import { employeesTable } from '../db/schema';
 import { type Employee } from '../schema';
 
-export async function getAllEmployees(): Promise<Employee[]> {
-    // This is a placeholder declaration! Real code should be implemented here.
-    // The goal of this handler is to fetch all employee records from the database.
-    // It should return a list of all employees with their details.
-    return Promise.resolve([]);
-}
+export const getAllEmployees = async (): Promise<Employee[]> => {
+  try {
+    const results = await db.select()
+      .from(employeesTable)
+      .execute();
+
+    return results;
+  } catch (error) {
+    console.error('Failed to get all employees:', error);
+    throw error;
+  }
+};
